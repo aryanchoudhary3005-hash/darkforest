@@ -18,7 +18,7 @@ def ai_explain(planet_name, distance_ly, tech, size, threat):
 BASE=os.path.dirname(os.path.abspath(__file__))
 try:
 
-    df = pd.read_csv(os.path.join(BASE, "NASAplanets.csv"), comment="#")
+    df = pd.read_csv(os.path.join(BASE, "NASAplanets_small.csv"), comment="#")
     df = df.drop_duplicates(subset=['pl_name'])
 
         # Only fill if column actually exists
