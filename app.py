@@ -61,6 +61,8 @@ st.write("Testing")
 st.markdown("threats are marked here on the scale on the basis of distance,technological  level,and size of planet")
 if df is not None:
  planet_list = df["pl_name"].dropna().unique().tolist()
+ st.write(f"DEBUG: {len(planet_list)} planets loaded")
+ st.write(planet_list[:3])
 search = st.text_input("🔍 Search planet name", "Proxima")
 
 def clean(s):
