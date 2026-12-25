@@ -63,7 +63,7 @@ if df is not None:
  planet_list = df["pl_name"].dropna().unique().tolist()
  search = st.text_input("🔍 Search planet name", "Proxima")
  words=search.lower().split()
- filtered=[p for p in planet_list if all(w in p.lower() for w i words)]
+ filtered=[p for p in planet_list if all(w in p.lower() for w in words)]
  if not filtered:
      st.warning("No planet foud.Try just 'Proxima' or 'Kepler'")
      st.stop
