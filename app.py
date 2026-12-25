@@ -62,8 +62,14 @@ st.markdown("threats are marked here on the scale on the basis of distance,techn
 if df is not None:
  planet_list = df["pl_name"].dropna().unique().tolist()
  search = st.text_input("🔍 Search planet name", "Proxima")
- filtered = [p for p in planet_list if search.lower() in p.lower()]
+ words=search.lower().split()
+ filtered=[p for p in planet_list if all(w in p.lower() for w i words)]
+ if not filtered:
+     st.warning("No planet foud.Try just 'Proxima' or 'Kepler'")
+     st.stop
  planet_name = st.selectbox("Select a planet", filtered[:20])
+ if planet_name is None:
+     st.stop()
  row = df[df["pl_name"] == planet_name].iloc[0]
  distance_pc = float(row["sy_dist"])
  distance_ly = distance_pc * 3.26156
