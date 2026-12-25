@@ -61,23 +61,25 @@ st.write("Testing")
 st.markdown("threats are marked here on the scale on the basis of distance,technological  level,and size of planet")
 if df is not None:
  planet_list = df["pl_name"].dropna().unique().tolist()
- search = st.text_input("🔍 Search planet name", "Proxima")
- words=search.lower().split()
- filtered=[p for p in planet_list if all(w in p.lower() for w in words)]
- if not filtered:
-     st.warning("No planet foud.Try just 'Proxima' or 'Kepler'")
-     st.stop
- planet_name = st.selectbox("Select a planet", filtered[:20])
- if planet_name is None:
-     st.stop()
- row = df[df["pl_name"] == planet_name].iloc[0]
- distance_pc = float(row["sy_dist"])
- distance_ly = distance_pc * 3.26156
- size=float(row["pl_rade"])
- st.write(f"Real distance from NASA file:{distance_ly:1f} light years")
- st.write(f"Real size from NASA file:{size}Earth radii")
- tech=st.slider("Kardashev scale(how smart and techy are the aliens?) ",1,7,1)
- suspicion=st.slider("Suspicion(how hostile?)",1,10,5)
- threat = (size * tech * suspicion * 10) / (distance_ly ** 2 + 1)
- st.write("the threat level is :",threat)
+search = st.text_input("🔍 Search planet name", "Proxima")
+
+def clean(s):
+        return "".join(ch for ch in s.lower() if ch.isalnum())
+
+filtered = [p for p in planet_list if clean(search) in clean(p)]
+
+if not filtered:
+        st.warning("No planet found. Try just 'Proxima' or 'Kepler'")
+else:
+    planet_name = st.selectbox("Select a planet", filtered[:20])
+    row = df[df["pl_name"] == planet_name].iloc[0]
+    distance_pc = float(row["sy_dist"])
+    distance_ly = distance_pc * 3.26156
+    size = float(row["pl_rade"])
+    st.write(f"Real distance from NASA file: {distance_ly:.1f} light years")
+    st.write(f"Real size from NASA file: {size} Earth radii")
+    tech = st.slider("Kardashev scale (how smart and techy are the aliens?)", 1, 7, 1)
+    suspicion = st.slider("Suspicion (how hostile?)", 1, 10, 5)
+    threat = (size * tech * suspicion * 10) / (distance_ly ** 2 + 1)
+    st.write("the threat level is :", threat)
  st.markdown(ai_explain(planet_name, distance_ly, tech, size, threat))
