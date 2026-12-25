@@ -82,4 +82,4 @@ else:
     suspicion = st.slider("Suspicion (how hostile?)", 1, 10, 5)
     threat = (size * tech * suspicion * 10) / (distance_ly ** 2 + 1)
     st.write("the threat level is :", threat)
- st.markdown(ai_explain(planet_name, distance_ly, tech, size, threat))
+    st.markdown(ai_explain(planet_name, distance_ly, tech, size, threat))
